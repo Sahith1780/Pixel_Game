@@ -21,3 +21,11 @@ Then open Pixel Game.exe. On Mac or Linux, change cls to clear in the code.
 What I learned--
 
 I learned how to build a 2D grid with vectors, move a character using x and y coordinates, and stop it at the edges.
+
+Testing and known issues--
+
+I tried a bunch of inputs to see what breaks. Walking into an edge does nothing and doesn't count as a move. Numbers and symbols are ignored, and typing a few letters at once just counts one move per letter.
+
+Things that don't work yet: capital letters are ignored, so you need lowercase w, a, s and d. If the input suddenly ends (like pressing Ctrl+Z), the game keeps repeating the last move forever. Also, clearing the screen and pausing only work on Windows.
+
+One bug I'm happy I fixed: my first .exe crashed on other computers with a missing DLL error. Compiling with -static solved it.
