@@ -31,6 +31,8 @@ Things that don't work yet: capital letters are ignored, so you need lowercase w
 One bug I'm happy I fixed: my first .exe crashed on other computers with a missing DLL error. Compiling with -static solved it.
 
 week 2
+
+
 Pixel Game
 
 This is my project for the SkillMe internship: a small game that runs in the terminal, written in C++. I'm building it week by week.
