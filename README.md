@@ -63,3 +63,42 @@ A bug I'm happy I fixed
 
 My first .exe crashed on other computers with a missing DLL error. Compiling with -static solved it.
 
+A small game that runs in the terminal, written in C++ for my SkillMe internship. I'm building it week by week. This version adds gravity, jumping and platforms.
+
+WEEEK 3
+
+You are the @ at the bottom-left of a 10x10 grid. Climb the three platforms (=) and reach the G in the top-right corner to win.
+It runs in real time, so there's no Enter. Press a or d to move, w or space to jump, and q to quit.
+
+Rules
+
+You can't walk off the grid or through platforms. You can only jump while standing on something, so there's no double jump.
+There are 5 to 8 random obstacles (#). Running into one from the side costs a life, and you can land on top of one safely.
+You get a short break after a hit, so you can't lose all your lives at once.
+You start with 3 lives, and the game is over when they run out.
+The game checks every layout and re-rolls it until the goal can be reached.
+
+Physics settings
+
+The game updates every 150 ms, about 6.7 times a second. That is fast enough to feel alive and slow enough to follow in a terminal.
+Gravity is 1 cell per tick, so falling speeds up smoothly. A jump has speed -3, which is 6 cells high and about a second long, enough to clear the 3-row gaps between platforms.
+The fastest fall is 3 cells per tick, and the player moves one cell at a time, so it can never skip through a platform.
+
+How to run it
+
+Compile it with: g++ -std=c++17 -static week3.cpp -o week3.exe
+Then open week3.exe. The -static option makes the .exe work on computers without a compiler.
+
+Code
+
+Player holds the position and vertical speed, Obstacle and Platform are small structs, and a Game struct holds everything. One tick function updates the game each tick.
+
+Known issues
+
+The real-time keys use conio.h, so they are made for Windows. The screen is cleared every tick, so it can flicker a little.
+
+A bug I fixed
+
+My first .exe crashed on other computers with a missing DLL error. Compiling with -static solved it.
+
+Next up: levels from text files, coins and a score in Week 4.
