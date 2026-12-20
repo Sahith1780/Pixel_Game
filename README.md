@@ -102,3 +102,53 @@ A bug I fixed
 My first .exe crashed on other computers with a missing DLL error. Compiling with -static solved it.
 
 Next up: levels from text files, coins and a score in Week 4.
+
+
+Week 4
+Pixel Game
+
+A small platformer that runs in the terminal, written in C++ for my SkillMe internship. I built it over four weeks: a moving character, obstacles and lives, gravity and jumping, and now levels, coins and a score.
+
+How to play
+
+Press 1 on the menu to start. You are the @ at the bottom-left. Climb the platforms (#), collect the coins (C) and reach the goal (G) to finish the level. There are two levels, and the game ends with a win screen and your final score.
+It runs in real time, so there is no Enter key. Press a or d to move, w or the space bar to jump, and q to quit.
+
+Rules
+
+You can't walk through platforms, and you can only jump while standing on something, so there is no double jump.
+The X tiles are obstacles. Running into one from the side costs a life, and you can land on top of one safely. After a hit you get a short break so you can't lose all your lives at once.
+You start with 3 lives, and they carry over to level 2. Lose all 3 and the game is over.
+
+Scoring
+
+Each coin is worth 10 points, and it disappears when you pick it up, so it only counts once. Finishing a level gives 50 points plus a time bonus of up to 50 that shrinks the longer you take. The game remembers your best score in a file called highscore.txt.
+
+How to run it
+
+You need a C++ compiler (g++). Keep level1.txt and level2.txt in the same folder as the game.
+Compile it with: g++ -std=c++17 -static week4.cpp -o week4.exe
+Then open week4.exe. Windows players can also download the ready-made app from the Releases section, extract it, and double-click PixelGame.exe.
+
+How to run the tests
+
+Run: week4.exe --test
+It prints PASS or FAIL for five checks: collisions, scoring, the gravity limit, level loading, and that both levels can be completed. Run it from the folder that holds the level files, or the last test can't find them.
+
+Making your own level
+
+Levels are plain text files, one character per tile. Use . for empty space, # for a platform, X for an obstacle, C for a coin, @ for the start and G for the goal. Every row must be the same length, and there must be exactly one @ and one G. If a level file is broken, the game refuses to load it.
+
+How the code works
+
+The Player class holds the position and speed. A Game struct holds the level, the score and the lives. A tick function updates the game every 150 ms, and a GameState enum (Menu, Playing, GameOver) controls the screens. Gravity is 1 cell per tick, a jump is 6 cells high, and the player moves one cell at a time so it can never skip through a platform.
+
+Known issues
+
+The real-time keys use conio.h, so they are made for Windows. The screen is cleared every tick, so it can flicker a little.
+
+A bug I fixed
+
+My first .exe crashed on other computers with a missing DLL error. Compiling with -static solved it.
+
+Keep the blank lines so GitHub shows each part as its own short paragraph. The screenshots or demo video of both levels that the task asks for go in your LinkedIn post, and you can also upload them to the repo. I wrote the line about flickering and Windows keys from how the code is built, not from your computer, so change it if what you see is different.
